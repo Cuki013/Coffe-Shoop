@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafiee - Coffee House</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Kafiee.</a>
+
+        <nav class="nav-menu">
+            <a href="tentang.html">About</a>
+            <a href="katalog.html">Menu</a>
+            <a href="#reviews">Reviews</a>
+        </nav>
+
+        <a href="pesanan.html" class="order-btn">Order Now ↗</a>
+    </header>
+
+    <!-- HERO / BERANDA -->
+    <section class="hero">
+
+        <span class="hero-label">YOUR DAILY COFFEE RITUAL</span>
+
+        <h1>
+            We deliver nothing but<br>
+            the finest coffee<br>
+            experience.
+        </h1>
+
+        <p class="hero-description">
+            A little comfort in every cup. Find your favorite blend
+            and make today a little better.
+        </p>
+
+        <a href="katalog.html" class="promo">
+            Explore Our Coffee ↗
+        </a>
+
+    </section>
+
+    <!-- KATALOG PREVIEW -->
+    <section class="menu-section" id="menu">
+
+        <div class="menu-heading">
+            <div>
+                <span class="section-label">EXPLORE OUR MENU</span>
+                <h2>Find your <em>favorite</em> cup.</h2>
+            </div>
+
+            <a href="katalog.html" class="view-menu">
+                View full menu ↗
+            </a>
+        </div>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Search your coffee...">
+            <button id="searchButton">Search</button>
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="category-list">
+            <button class="category-btn active" data-category="all">
+                All Menu
+            </button>
+
+            <button class="category-btn" data-category="hot">
+                Hot Coffee
+            </button>
+
+            <button class="category-btn" data-category="cold">
+                Cold Coffee
+            </button>
+
+            <button class="category-btn" data-category="tea">
+                Tea
+            </button>
+
+            <button class="category-btn" data-category="dessert">
+                Dessert
+            </button>
+        </div>
+
+        <!-- PRODUCT CARDS -->
+        <div class="product-grid" id="productGrid">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card" data-category="hot">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1510707577719-5d9f8c7b5e7a?auto=format&fit=crop&w=700&q=80"
+                         alt="Espresso coffee">
+
+                    <span class="product-badge">BEST SELLER</span>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-title">
+                        <h3>Espresso Delight</h3>
+                        <span>$5.00</span>
+                    </div>
+
+                    <p>
+                        Indulge in the rich aroma and exquisite flavor
+                        of our handcrafted espresso.
+                    </p>
+
+                    <div class="product-tags">
+                        <span>Bold</span>
+                        <span>Intense</span>
+                        <span>Pure</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card" data-category="cold">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80"
+                         alt="Americano coffee">
+
+                    <span class="product-badge">BEST SELLER</span>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-title">
+                        <h3>Americano Bliss</h3>
+                        <span>$5.00</span>
+                    </div>
+
+                    <p>
+                        Enjoy the smooth and balanced taste of our
+                        refreshing Americano.
+                    </p>
+
+                    <div class="product-tags">
+                        <span>Smooth</span>
+                        <span>Balanced</span>
+                        <span>Mellow</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card" data-category="hot">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1570968915860-54d5b8e6e3f2?auto=format&fit=crop&w=700&q=80"
+                         alt="Cappuccino coffee">
+            </div>
+
+                <div class="product-info">
+                    <div class="product-title">
+                        <h3>Cappuccino Charm</h3>
+                        <span>$3.50</span>
+                    </div>
+
+                    <p>
+                        Delight in the creamy froth and robust flavor
+                        of our expertly crafted cappuccino.
+                    </p>
+
+                    <div class="product-tags">
+                        <span>Creamy</span>
+                        <span>Frothy</span>
+                        <span>Robust</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="no-result" id="noResult">
+            Coffee menu not found.
+        </p>
+
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews-section" id="reviews">
+
+        <span class="section-label">CUSTOMER STORIES</span>
+        <h2>Love in every <em>sip.</em></h2>
+
+        <div class="review-grid">
+
+            <div class="review-card">
+                <span class="stars">★★★★★</span>
+                <p>
+                    "The coffee at this shop is absolutely amazing.
+                    Rich, flavorful, and always freshly brewed."
+                </p>
+                <span class="review-name">— Coffee Lover</span>
+            </div>
+
+            <div class="review-card">
+                <span class="stars">★★★★★</span>
+                <p>
+                    "A cozy place with delicious coffee.
+                    Definitely one of my favorite coffee spots."
+                </p>
+                <span class="review-name">— Coffee Enthusiast</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>Kafiee.</h2>
+        <p>Experience the aroma of freshly brewed coffee.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="katalog.html">Menu</a>
+            <a href="tentang.html">About</a>
+            <a href="pesanan.html">Order</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Kafiee Coffee House
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
