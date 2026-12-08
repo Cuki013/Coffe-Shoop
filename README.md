@@ -9,8 +9,8 @@ Website Coffe-Shoop merupakan proyek Tugas UAS Web Desain yang menampilkan profi
 - Halaman Katalog (`katalog.html`): Menampilkan daftar menu atau produk kopi yang tersedia.
 
      Anggota Kelompok
-- Nova Anggraini [ 2025606601023]*
-- Ingka Amelia [ 2025606601003]*
-- Nabella Amalia [ 2025606601012]*
+- Nova Anggraini [ 2025606601023]
+- Ingka Amelia [ 2025606601003]
+- Nabella Amalia [ 2025606601012]
 - M.Haikal Wira Yudiansyah [2025606601043]
 - Bagus Prastio [2025606601013]
