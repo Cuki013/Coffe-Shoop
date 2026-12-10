@@ -15,9 +15,10 @@
         <a href="index.html" class="logo">Kafiee.</a>
 
         <nav class="nav-menu">
-            <a href="tentang.html">About</a>
+            <a href="index.html" aria-current="page">Home</a>
             <a href="katalog.html">Menu</a>
-            <a href="#reviews">Reviews</a>
+            <a href="tentang.html">About</a>
+            <a href="index.html#reviews">Reviews</a>
         </nav>
 
         <a href="pesanan.html" class="order-btn">Order Now ↗</a>
@@ -50,7 +51,7 @@
 
         <div class="menu-heading">
             <div>
-                <span class="section-label">EXPLORE OUR MENU</span>
+                <span class="section-label">BEST SELLER</span>
                 <h2>Find your <em>favorite</em> cup.</h2>
             </div>
 
@@ -72,20 +73,17 @@
                 All Menu
             </button>
 
-            <button class="category-btn" data-category="hot">
-                Hot Coffee
-            </button>
 
-            <button class="category-btn" data-category="cold">
-                Cold Coffee
+            <button class="category-btn" data-category="coffee">
+                Coffee
             </button>
 
             <button class="category-btn" data-category="tea">
                 Tea
             </button>
 
-            <button class="category-btn" data-category="dessert">
-                Dessert
+            <button class="category-btn" data-category="snack">
+                Snack
             </button>
         </div>
 
@@ -93,84 +91,96 @@
         <div class="product-grid" id="productGrid">
 
             <!-- PRODUCT 1 -->
-            <div class="product-card" data-category="hot">
+            <div class="product-card" data-category="coffee" data-featured>
                 <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1510707577719-5d9f8c7b5e7a?auto=format&fit=crop&w=700&q=80"
-                         alt="Espresso coffee">
-
-                    <span class="product-badge">BEST SELLER</span>
+                    <img src="images/Kopi-Susu-cream.png" alt="Kopi susu Kafiee" loading="lazy">
                 </div>
 
                 <div class="product-info">
                     <div class="product-title">
-                        <h3>Espresso Delight</h3>
-                        <span>$5.00</span>
+                        <h3>Kopi Susu</h3>
                     </div>
 
                     <p>
-                        Indulge in the rich aroma and exquisite flavor
-                        of our handcrafted espresso.
+                        Perpaduan kopi yang harum dengan susu lembut, cocok untuk teman beraktivitas.
                     </p>
 
                     <div class="product-tags">
-                        <span>Bold</span>
-                        <span>Intense</span>
-                        <span>Pure</span>
+                        <span>Kopi</span>
+                        <span>Favorit</span>
                     </div>
                 </div>
             </div>
 
             <!-- PRODUCT 2 -->
-            <div class="product-card" data-category="cold">
+            <div class="product-card" data-category="coffee">
                 <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80"
-                         alt="Americano coffee">
-
-                    <span class="product-badge">BEST SELLER</span>
+                    <img src="images/Aren-Latte-cream.png" alt="Latte gula aren" loading="lazy">
                 </div>
 
                 <div class="product-info">
                     <div class="product-title">
-                        <h3>Americano Bliss</h3>
-                        <span>$5.00</span>
+                        <h3>Aren Latte</h3>
                     </div>
 
                     <p>
-                        Enjoy the smooth and balanced taste of our
-                        refreshing Americano.
+                        Espresso dan susu creamy dengan manis khas gula aren yang terasa seimbang.
                     </p>
 
                     <div class="product-tags">
-                        <span>Smooth</span>
-                        <span>Balanced</span>
-                        <span>Mellow</span>
+                        <span>Kopi</span>
+                        <span>Manis</span>
                     </div>
                 </div>
             </div>
 
-            <!-- PRODUCT 3 -->
-            <div class="product-card" data-category="hot">
-                <div class="product-image">
-                    <img src="https://images.unsplash.com/photo-1570968915860-54d5b8e6e3f2?auto=format&fit=crop&w=700&q=80"
-                         alt="Cappuccino coffee">
+            <!-- PRODUCT 5 -->
+            <div class="product-card" data-category="coffee">
+                <div class="product-image"><img src="images/butterscotch-latte-cream.png" alt="Butterscotch latte" loading="lazy"></div>
+                <div class="product-info">
+                    <div class="product-title"><h3>Butterscotch Latte</h3></div>
+                    <p>Latte lembut dengan sentuhan butterscotch yang manis dan harum.</p>
+                    <div class="product-tags"><span>Kopi</span><span>Butterscotch</span></div>
+                </div>
             </div>
 
+            <!-- PRODUCT 6 -->
+            <div class="product-card" data-category="tea">
+                <div class="product-image"><img src="images/jasmine-tea-cream.png" alt="Teh melati" loading="lazy"></div>
                 <div class="product-info">
-                    <div class="product-title">
-                        <h3>Cappuccino Charm</h3>
-                        <span>$3.50</span>
-                    </div>
+                    <div class="product-title"><h3>Jasmine Tea</h3></div>
+                    <p>Teh dengan aroma melati yang menenangkan dan rasa ringan menyegarkan.</p>
+                    <div class="product-tags"><span>Teh</span><span>Melati</span></div>
+                </div>
+            </div>
 
-                    <p>
-                        Delight in the creamy froth and robust flavor
-                        of our expertly crafted cappuccino.
-                    </p>
+            <!-- PRODUCT 7 -->
+            <div class="product-card" data-category="tea" data-featured>
+                <div class="product-image"><img src="images/lychee-tea-cream.png" alt="Teh leci" loading="lazy"></div>
+                <div class="product-info">
+                    <div class="product-title"><h3>Lychee Tea</h3></div>
+                    <p>Teh dingin dengan rasa buah leci yang segar dan manis.</p>
+                    <div class="product-tags"><span>Teh</span><span>Buah</span></div>
+                </div>
+            </div>
 
-                    <div class="product-tags">
-                        <span>Creamy</span>
-                        <span>Frothy</span>
-                        <span>Robust</span>
-                    </div>
+            <!-- PRODUCT 9 -->
+            <div class="product-card" data-category="snack">
+                <div class="product-image"><img src="images/french-fries-cream.png" alt="Kentang goreng" loading="lazy"></div>
+                <div class="product-info">
+                    <div class="product-title"><h3>French Fries</h3></div>
+                    <p>Kentang goreng renyah yang pas dinikmati bersama minuman pilihanmu.</p>
+                    <div class="product-tags"><span>Camilan</span><span>Gurih</span></div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 10 -->
+            <div class="product-card" data-category="snack" data-featured>
+                <div class="product-image"><img src="images/banana-fried-cheese-cream.png" alt="Pisang goreng keju" loading="lazy"></div>
+                <div class="product-info">
+                    <div class="product-title"><h3>Banana Fried Cheese</h3></div>
+                    <p>Pisang goreng hangat dengan taburan keju untuk camilan manis gurih.</p>
+                    <div class="product-tags"><span>Camilan</span><span>Keju</span></div>
                 </div>
             </div>
 
