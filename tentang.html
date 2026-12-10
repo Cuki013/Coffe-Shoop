@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,387 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - Kafiee Coffee House</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --brown: #795034;
-            --dark: #33251d;
-            --cream: #f5f1eb;
-            --white: #fffdf9;
-            --muted: #898077;
-        }
-
-        body {
-            background: var(--cream);
-            color: var(--dark);
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* NAVBAR */
-        .navbar {
-            max-width: 1240px;
-            margin: auto;
-            padding: 28px 50px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-family: Georgia, serif;
-            font-size: 27px;
-            font-weight: bold;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 38px;
-        }
-
-        .nav-menu a {
-            font-size: 14px;
-            color: #655c54;
-            transition: 0.3s;
-        }
-
-        .nav-menu a:hover,
-        .nav-menu .active {
-            color: var(--brown);
-        }
-
-        .order-btn {
-            background: var(--brown);
-            color: white;
-            border-radius: 30px;
-            padding: 14px 25px;
-            font-size: 14px;
-        }
-
-        .order-btn:hover {
-            background: var(--dark);
-        }
-
-        /* ABOUT HERO */
-        .about-hero {
-            max-width: 1240px;
-            width: calc(100% - 60px);
-            min-height: 360px;
-            margin: 15px auto 0;
-            padding: 70px 30px;
-            background: var(--white);
-            border-radius: 28px;
-            text-align: center;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .section-label {
-            color: #a5784b;
-            font-size: 11px;
-            letter-spacing: 3px;
-            font-weight: bold;
-        }
-
-        .about-hero h1 {
-            font-family: Georgia, serif;
-            font-size: clamp(42px, 6vw, 65px);
-            margin-top: 20px;
-        }
-
-        .about-hero h1 em {
-            color: #a5784b;
-            font-weight: normal;
-        }
-
-        .about-hero p {
-            max-width: 550px;
-            margin-top: 20px;
-            color: var(--muted);
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        /* OUR STORY */
-        .story-section {
-            max-width: 1100px;
-            margin: auto;
-            padding: 100px 40px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 55px;
-        }
-
-        .story-image {
-            height: 390px;
-            overflow: hidden;
-            border-radius: 18px;
-        }
-
-        .story-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .story-content h2 {
-            font-family: Georgia, serif;
-            font-size: 40px;
-            margin: 18px 0;
-            line-height: 1.2;
-        }
-
-        .story-content h2 em {
-            color: #a5784b;
-            font-weight: normal;
-        }
-
-        .story-content p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.9;
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-
-        /* VISI MISI */
-        .vision-section {
-            background: var(--white);
-            padding: 85px 30px;
-            text-align: center;
-        }
-
-        .vision-section h2 {
-            font-family: Georgia, serif;
-            font-size: 40px;
-            margin-top: 18px;
-        }
-
-        .vision-grid {
-            max-width: 1000px;
-            margin: 45px auto 0;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-            text-align: left;
-        }
-
-        .vision-card {
-            padding: 35px;
-            background: var(--cream);
-            border-radius: 15px;
-            transition: 0.3s;
-        }
-
-        .vision-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .vision-card span {
-            font-size: 30px;
-        }
-
-        .vision-card h3 {
-            font-family: Georgia, serif;
-            font-size: 25px;
-            margin: 18px 0 12px;
-        }
-
-        .vision-card p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.8;
-        }
-
-        /* WHY CHOOSE US */
-        .features-section {
-            max-width: 1100px;
-            margin: auto;
-            padding: 90px 35px;
-            text-align: center;
-        }
-
-        .features-section h2 {
-            font-family: Georgia, serif;
-            font-size: 40px;
-            margin-top: 18px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            margin-top: 45px;
-        }
-
-        .feature-card {
-            background: var(--white);
-            padding: 35px 22px;
-            border-radius: 15px;
-            transition: 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .feature-card .icon {
-            font-size: 35px;
-        }
-
-        .feature-card h3 {
-            font-family: Georgia, serif;
-            font-size: 21px;
-            margin: 18px 0 12px;
-        }
-
-        .feature-card p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        /* FOOTER */
-        .footer {
-            background: #49301e;
-            color: #f5f1eb;
-            text-align: center;
-            padding: 55px 20px 25px;
-        }
-
-        .footer h2 {
-            font-family: Georgia, serif;
-            font-size: 28px;
-        }
-
-        .footer p {
-            color: #d2c3b3;
-            font-size: 13px;
-            margin-top: 12px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin: 28px 0;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            font-size: 13px;
-            color: #e8d9c8;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        .copyright {
-            border-top: 1px solid #71543b;
-            padding-top: 20px;
-            font-size: 11px;
-        }
-
-        /* TABLET */
-        @media (max-width: 800px) {
-            .story-section {
-                grid-template-columns: 1fr;
-                padding: 70px 30px;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        /* MOBILE */
-        @media (max-width: 600px) {
-            .navbar {
-                flex-wrap: wrap;
-                gap: 18px;
-                padding: 20px;
-            }
-
-            .logo {
-                font-size: 23px;
-            }
-
-            .nav-menu {
-                order: 3;
-                width: 100%;
-                justify-content: center;
-                gap: 20px;
-            }
-
-            .nav-menu a {
-                font-size: 12px;
-            }
-
-            .order-btn {
-                padding: 11px 16px;
-                font-size: 12px;
-            }
-
-            .about-hero {
-                width: calc(100% - 30px);
-                min-height: 320px;
-                padding: 45px 20px;
-            }
-
-            .about-hero h1 {
-                font-size: 42px;
-            }
-
-            .about-hero p {
-                font-size: 13px;
-            }
-
-            .story-section {
-                padding: 60px 20px;
-                gap: 30px;
-            }
-
-            .story-image {
-                height: 280px;
-            }
-
-            .story-content h2 {
-                font-size: 33px;
-            }
-
-            .vision-section {
-                padding: 65px 20px;
-            }
-
-            .vision-section h2,
-            .features-section h2 {
-                font-size: 32px;
-            }
-
-            .vision-grid,
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .features-section {
-                padding: 65px 20px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -397,23 +16,21 @@
 
         <nav class="nav-menu">
             <a href="index.html">Home</a>
-            <a href="tentang.html" class="active">About</a>
             <a href="katalog.html">Menu</a>
+            <a href="tentang.html" aria-current="page">About</a>
             <a href="index.html#reviews">Reviews</a>
         </nav>
 
-        <a href="pesanan.html" class="order-btn">
-            Order Now ↗
-        </a>
+        <a href="pesanan.html" class="order-btn">Order Now ↗</a>
     </header>
 
     <!-- ABOUT HERO -->
-    <section class="about-hero">
-        <span class="section-label">GET TO KNOW US</span>
+    <section class="hero">
+        <span class="hero-label">GET TO KNOW US</span>
 
         <h1>About <em>Kafiee.</em></h1>
 
-        <p>
+        <p class="hero-description">
             More than just a cup of coffee.
             We believe every sip brings comfort,
             happiness, and a special moment to enjoy.
@@ -421,7 +38,7 @@
     </section>
 
     <!-- OUR STORY -->
-    <section class="story-section">
+    <section class="menu-section story-section">
 
         <div class="story-image">
             <img
@@ -457,15 +74,15 @@
     </section>
 
     <!-- VISION AND MISSION -->
-    <section class="vision-section">
+    <section class="reviews-section">
 
         <span class="section-label">OUR PURPOSE</span>
 
         <h2>Vision & Mission</h2>
 
-        <div class="vision-grid">
+        <div class="review-grid">
 
-            <div class="vision-card">
+            <div class="info-card">
                 <span>☕</span>
 
                 <h3>Our Vision</h3>
@@ -478,7 +95,7 @@
                 </p>
             </div>
 
-            <div class="vision-card">
+            <div class="info-card">
                 <span>♡</span>
 
                 <h3>Our Mission</h3>
@@ -496,7 +113,7 @@
     </section>
 
     <!-- WHY CHOOSE US -->
-    <section class="features-section">
+    <section class="reviews-section">
 
         <span class="section-label">WHY KAFIEE?</span>
 
@@ -504,7 +121,7 @@
 
         <div class="features-grid">
 
-            <div class="feature-card">
+            <div class="info-card">
                 <div class="icon">☕</div>
 
                 <h3>Quality Coffee</h3>
@@ -516,7 +133,7 @@
                 </p>
             </div>
 
-            <div class="feature-card">
+            <div class="info-card">
                 <div class="icon">♡</div>
 
                 <h3>Cozy Atmosphere</h3>
@@ -528,7 +145,7 @@
                 </p>
             </div>
 
-            <div class="feature-card">
+            <div class="info-card">
                 <div class="icon">✦</div>
 
                 <h3>Friendly Service</h3>
@@ -565,6 +182,8 @@
         </p>
 
     </footer>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
