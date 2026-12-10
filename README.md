@@ -7,6 +7,8 @@ Website Coffe-Shoop merupakan proyek Tugas UAS Web Desain yang menampilkan profi
 # Fitur Utama
 - Halaman Utama (`index.html`): Menampilkan pengenalan singkat dan tampilan utama coffee shop.
 - Halaman Katalog (`katalog.html`): Menampilkan daftar menu atau produk kopi yang tersedia.
+- Halaman Pesanan (`pesanan.html`): Menampilkan menu pesanan
+- Halaman Tentang (`tentang.html`): Menampilkan tentang web caffee
 
      Anggota Kelompok
 - Nova Anggraini [ 2025606601023]
