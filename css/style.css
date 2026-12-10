@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -689,4 +688,25 @@ html { scroll-behavior: smooth; }
   @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   .modal.closing, .modal[open] .modal-body > * { animation: none; }
+}
+
+/* =========================
+   HALAMAN TENTANG (tentang.html)
+========================= */
+.hero h1 em { color: #a5784b; font-weight: normal; }
+.story-section { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 55px; }
+.story-image { height: 390px; overflow: hidden; border-radius: 13px; background: #e6d9c9; }
+.story-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.story-image:hover img { transform: scale(1.04); }
+.story-content h2 { font-family: Georgia, serif; font-size: clamp(32px, 4vw, 45px); margin: 20px 0; }
+.story-content h2 em { color: #a5784b; font-weight: normal; }
+.story-content p, .info-card p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 14px; }
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 35px; }
+.info-card { background: var(--white); padding: 28px; border-radius: 13px; transition: .3s; }
+.info-card:hover { transform: translateY(-4px); }
+.info-card span, .info-card .icon { font-size: 30px; color: var(--brown); }
+.info-card h3 { font-family: Georgia, serif; font-size: 21px; margin: 14px 0 10px; }
+@media (max-width: 800px) {
+  .story-section, .features-grid { grid-template-columns: 1fr; }
+  .story-image { height: 280px; }
 }
