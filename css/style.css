@@ -186,6 +186,7 @@ button {
 }
 
 .menu-heading h2,
+.menu-heading h1,
 .reviews-section h2 {
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(32px, 4vw, 45px);
@@ -193,6 +194,7 @@ button {
 }
 
 .menu-heading h2 em,
+.menu-heading h1 em,
 .reviews-section h2 em {
     color: #a5784b;
     font-weight: normal;
@@ -344,6 +346,12 @@ button {
 .product-title h3 {
     font-family: Georgia, serif;
     font-size: 18px;
+}
+
+.product-title h2 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
 }
 
 .product-title span {
@@ -575,4 +583,110 @@ button {
         padding: 0 16px;
         font-size: 12px;
     }
+}
+
+/* NAVBAR rata kiri, tulisan lebih besar */
+.navbar { justify-content: flex-start; gap: 48px; }
+.logo { font-size: 34px; }
+.nav-menu a { font-size: 18px; position: relative; padding: 4px 0; }
+.nav-menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brown); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.nav-menu a:hover::after, .nav-menu a[aria-current]::after { transform: scaleX(1); }
+.order-btn { margin-left: auto; font-size: 16px; }
+.cart-count { display: inline-block; margin-left: 8px; min-width: 22px; border-radius: 20px; background: white; color: var(--brown); text-align: center; line-height: 22px; }
+.cart-count[hidden] { display: none; }
+.bump { animation: bump .5s; }
+@media (max-width: 600px) {
+  .navbar { gap: 14px; }
+  .logo { font-size: 27px; }
+  .nav-menu { justify-content: flex-start; }
+  .nav-menu a { font-size: 16px; }
+}
+
+/* KARTU */
+.product-card { cursor: pointer; }
+.product-card:active { transform: scale(.97); }
+.card-price { margin-top: 14px; font-weight: bold; font-size: 17px; color: var(--brown); }
+.enter { animation: rise .45s var(--delay) backwards; }
+
+/* POPUP DETAIL */
+.modal { margin: auto; width: min(960px, calc(100% - 24px)); max-height: calc(100dvh - 24px); border: 0; border-radius: 20px; background: white; color: var(--dark); overflow: auto; }
+.modal[open] { display: grid; grid-template-columns: 1fr 1fr; animation: pop .42s cubic-bezier(.16,1,.3,1); }
+.modal::backdrop { background: rgba(35,25,18,.6); animation: fade .3s; }
+.modal-photo { background: #e6d9c9; min-height: 280px; position: relative; }
+.modal-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.modal-body { padding: 40px; }
+.modal-close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #ded3c5; background: white; }
+.modal-cat { color: var(--brown); }
+.modal h2 { font-size: 32px; margin: 6px 0 12px; }
+.modal-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.modal-badges span { background: var(--cream); color: var(--brown); border-radius: 20px; padding: 8px 12px; font-size: 13px; }
+.modal-desc { margin: 16px 0; line-height: 1.7; color: #655c54; }
+.modal-sizes label, .modal-qty { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-top: 1px solid #e8e0d6; cursor: pointer; }
+.modal-sizes strong { color: var(--brown); }
+.modal input { accent-color: var(--brown); }
+.modal-note { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.modal-qty button, .cart-row button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ded3c5; background: white; }
+.modal-qty output { display: inline-block; min-width: 38px; text-align: center; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.modal-actions button { border-radius: 30px; padding: 14px 22px; border: 1px solid var(--brown); background: white; }
+.modal-actions .modal-buy { background: var(--brown); color: white; flex: 1; }
+.modal-go { display: inline-block; margin-top: 14px; color: var(--brown); text-decoration: underline; }
+@media (max-width: 700px) {
+  .modal[open] { grid-template-columns: 1fr; }
+  .modal-body { padding: 22px; }
+}
+
+/* KERANJANG */
+#cartList { margin-bottom: 28px; }
+.cart-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ded3c5; }
+.cart-row img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; }
+.cart-row div { flex: 1; }
+.cart-row small { display: block; color: var(--muted); margin-top: 5px; }
+.cart-row > span { white-space: nowrap; }
+#cartList a { color: var(--brown); text-decoration: underline; }
+#resultText { white-space: pre-line; }
+
+/* ANIMASI */
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes bump { 50% { transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Menu navbar di kanan, di samping tombol order */
+.nav-menu { margin-left: auto; }
+.order-btn { margin-left: 0; }
+@media (max-width: 600px) {
+  .nav-menu { justify-content: flex-end; }
+  .order-btn { margin-left: auto; }
+}
+
+/* Halaman di belakang popup tidak bisa di-scroll */
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
+.modal { overscroll-behavior: contain; }
+
+/* Animasi buka dan tutup popup */
+.modal[open] .modal-body > * { animation: rise-soft .4s .08s backwards; }
+.modal.closing { animation: pop-out .24s ease-in forwards; }
+.modal.closing::backdrop { animation: fade-out .24s forwards; }
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+@keyframes pop-out { to { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes rise-soft { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 700px) {
+  .modal { margin-bottom: 0; width: 100%; max-width: 100%; border-radius: 20px 20px 0 0; }
+  @keyframes pop { from { transform: translateY(100%); } }
+  @keyframes pop-out { to { transform: translateY(100%); } }
+}
+
+/* Transisi halus antar halaman (Chrome, Edge, Safari baru) */
+@view-transition { navigation: auto; }
+.navbar { view-transition-name: navbar; }
+::view-transition-old(root) { animation: .18s ease-in both fade-out; }
+::view-transition-new(root) { animation: .35s .08s cubic-bezier(.16,1,.3,1) both rise-soft; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  .modal.closing, .modal[open] .modal-body > * { animation: none; }
 }
