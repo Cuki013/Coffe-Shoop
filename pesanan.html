@@ -1,0 +1,1002 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Pesan kopi, teh, dan camilan favoritmu di Kafiee Coffee House.">
+
+    <title>Pesanan | Kafiee Coffee House</title>
+
+    <!-- CSS UTAMA WEBSITE -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =========================
+           HALAMAN PESANAN
+        ========================= */
+
+        .order-section {
+            max-width: 1240px;
+            margin: auto;
+            padding: 65px 75px 90px;
+        }
+
+        .order-heading {
+            margin-bottom: 35px;
+        }
+
+        .order-heading h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(35px, 4vw, 48px);
+            margin-top: 18px;
+        }
+
+        .order-heading h1 em {
+            color: #a5784b;
+            font-weight: normal;
+        }
+
+        .order-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+
+        /* LAYOUT */
+
+        .order-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .order-form,
+        .order-summary {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .order-form h2,
+        .order-summary h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #ded3c5;
+            border-radius: 10px;
+            outline: none;
+            background: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--brown);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        /* PRODUK YANG DIPILIH */
+
+        .selected-product {
+            margin-bottom: 25px;
+            display: none;
+            grid-template-columns: 105px 1fr;
+            gap: 15px;
+            align-items: center;
+            padding: 12px;
+            background: var(--cream);
+            border-radius: 12px;
+        }
+
+        .selected-product img {
+            width: 105px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .selected-product h3 {
+            font-family: Georgia, serif;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .selected-product p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* RINGKASAN */
+
+        .order-summary {
+            background: #f5f1eb;
+        }
+
+        .summary-product {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .summary-product img {
+            width: 100%;
+            max-height: 230px;
+            object-fit: cover;
+            border-radius: 13px;
+            display: none;
+        }
+
+        .summary-product h3 {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            margin-top: 15px;
+        }
+
+        .summary-product p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd1c3;
+            font-size: 13px;
+        }
+
+        .summary-item span:first-child {
+            color: #76695d;
+        }
+
+        .summary-item span:last-child {
+            font-weight: bold;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .summary-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* TOMBOL */
+
+        .order-submit {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 30px;
+            background: var(--brown);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .order-submit:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* HASIL PESANAN */
+
+        .order-result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: var(--white);
+            border: 1px solid #d8c5ad;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .order-result h3 {
+            font-family: Georgia, serif;
+            color: var(--brown);
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .back-menu {
+            display: inline-block;
+            margin-top: 30px;
+            font-size: 13px;
+            border-bottom: 1px solid var(--brown);
+            padding-bottom: 7px;
+            color: var(--brown);
+        }
+
+        .back-menu:hover {
+            color: var(--dark);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .order-section {
+                padding: 50px 35px 70px;
+            }
+
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .order-section {
+                padding: 40px 20px 60px;
+            }
+
+            .order-form,
+            .order-summary {
+                padding: 22px 18px;
+            }
+
+            .order-heading h1 {
+                font-size: 34px;
+            }
+
+            .selected-product {
+                grid-template-columns: 85px 1fr;
+            }
+
+            .selected-product img {
+                width: 85px;
+                height: 85px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">Kafiee.</a>
+
+        <nav class="nav-menu" aria-label="Navigasi utama">
+            <a href="index.html">Home</a>
+            <a href="tentang.html">About</a>
+            <a href="katalog.html">Menu</a>
+        </nav>
+
+        <a href="pesanan.html" class="order-btn">
+            Order Now ↗
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         KONTEN PESANAN
+    ========================= -->
+
+    <main>
+
+        <section class="order-section">
+
+            <div class="order-heading">
+
+                <span class="section-label">
+                    KAFIEE COFFEE HOUSE
+                </span>
+
+                <h1>
+                    Pesan menu <em>favoritmu.</em>
+                </h1>
+
+                <p>
+                    Pilih menu kesukaanmu dari katalog Kafiee
+                    dan lengkapi informasi pemesanan di bawah ini.
+                </p>
+
+            </div>
+
+
+            <div class="order-container">
+
+                <!-- =========================
+                     FORM PEMESANAN
+                ========================= -->
+
+                <div class="order-form">
+
+                    <h2>Detail Pesanan</h2>
+
+                    <form id="orderForm">
+
+                        <!-- NAMA -->
+
+                        <div class="form-group">
+
+                            <label for="customerName">
+                                Nama Lengkap
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                placeholder="Masukkan nama lengkap"
+                                maxlength="100"
+                                required>
+
+                        </div>
+
+
+                        <!-- NOMOR TELEPON -->
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Nomor Telepon
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="Contoh: 081234567890"
+                                pattern="[0-9+ ]{10,16}"
+                                title="Masukkan nomor telepon 10-16 karakter"
+                                required>
+
+                        </div>
+
+
+                        <!-- PILIH MENU -->
+
+                        <div class="form-group">
+
+                            <label for="menu">
+                                Pilih Menu Kafiee
+                            </label>
+
+                            <select id="menu" required>
+
+                                <option value="">
+                                    -- Pilih Menu Favoritmu --
+                                </option>
+
+                                <optgroup label="Coffee">
+
+                                    <option value="Kopi Susu">
+                                        Kopi Susu
+                                    </option>
+
+                                    <option value="Aren Latte">
+                                        Aren Latte
+                                    </option>
+
+                                    <option value="Americano">
+                                        Americano
+                                    </option>
+
+                                    <option value="Caffe Latte">
+                                        Caffe Latte
+                                    </option>
+
+                                    <option value="Butterscotch Latte">
+                                        Butterscotch Latte
+                                    </option>
+
+                                </optgroup>
+
+                                <optgroup label="Tea & Fresh Drinks">
+
+                                    <option value="Jasmine Tea">
+                                        Jasmine Tea
+                                    </option>
+
+                                    <option value="Lychee Tea">
+                                        Lychee Tea
+                                    </option>
+
+                                    <option value="Sunny Lemonade">
+                                        Sunny Lemonade
+                                    </option>
+
+                                </optgroup>
+
+                                <optgroup label="Snack">
+
+                                    <option value="French Fries">
+                                        French Fries
+                                    </option>
+
+                                    <option value="Banana Fried Cheese">
+                                        Banana Fried Cheese
+                                    </option>
+
+                                </optgroup>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- PREVIEW PRODUK -->
+
+                        <div class="selected-product" id="selectedProduct">
+
+                            <img
+                                src=""
+                                id="selectedImage"
+                                alt="Menu yang dipilih">
+
+                            <div>
+
+                                <h3 id="selectedName"></h3>
+
+                                <p id="selectedDescription"></p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- JUMLAH -->
+
+                        <div class="form-group">
+
+                            <label for="quantity">
+                                Jumlah Pesanan
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity"
+                                min="1"
+                                max="100"
+                                value="1"
+                                required>
+
+                        </div>
+
+
+                        <!-- JENIS PESANAN -->
+
+                        <div class="form-group">
+
+                            <label for="orderType">
+                                Jenis Pesanan
+                            </label>
+
+                            <select id="orderType" required>
+
+                                <option value="">
+                                    -- Pilih Jenis Pesanan --
+                                </option>
+
+                                <option value="Dine In">
+                                    Dine In (Makan di tempat)
+                                </option>
+
+                                <option value="Take Away">
+                                    Take Away (Dibawa pulang)
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- PEMBAYARAN -->
+
+                        <div class="form-group">
+
+                            <label for="payment">
+                                Metode Pembayaran
+                            </label>
+
+                            <select id="payment" required>
+
+                                <option value="">
+                                    -- Pilih Pembayaran --
+                                </option>
+
+                                <option value="Cash">
+                                    Cash / Tunai
+                                </option>
+
+                                <option value="Transfer Bank">
+                                    Transfer Bank
+                                </option>
+
+                                <option value="QRIS">
+                                    QRIS
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- CATATAN -->
+
+                        <div class="form-group">
+
+                            <label for="notes">
+                                Catatan Tambahan
+                            </label>
+
+                            <textarea
+                                id="notes"
+                                maxlength="500"
+                                placeholder="Contoh: Less sugar, extra ice, dan lainnya"></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="order-submit">
+                            Buat Pesanan ↗
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- =========================
+                     RINGKASAN PESANAN
+                ========================= -->
+
+                <div class="order-summary">
+
+                    <h2>Ringkasan Pesanan</h2>
+
+                    <div class="summary-product">
+
+                        <img
+                            src=""
+                            id="summaryImage"
+                            alt="Gambar menu pilihan">
+
+                        <h3 id="summaryMenu">
+                            Belum ada menu dipilih
+                        </h3>
+
+                        <p id="summaryDescription">
+                            Pilih menu terlebih dahulu untuk melihat detailnya.
+                        </p>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span>Nama Pemesan</span>
+
+                        <span id="summaryName">-</span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span>Nomor Telepon</span>
+
+                        <span id="summaryPhone">-</span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span>Jumlah</span>
+
+                        <span id="summaryQuantity">1</span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span>Jenis Pesanan</span>
+
+                        <span id="summaryType">-</span>
+
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <span>Pembayaran</span>
+
+                        <span id="summaryPayment">-</span>
+
+                    </div>
+
+
+                    <p class="summary-note">
+
+                        Pastikan semua informasi pesanan sudah benar
+                        sebelum menekan tombol Buat Pesanan.
+
+                    </p>
+
+
+                    <!-- NOTIFIKASI -->
+
+                    <div class="order-result" id="orderResult">
+
+                        <h3>Pesanan Berhasil Dibuat!</h3>
+
+                        <div id="resultText"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="katalog.html" class="back-menu">
+                ← Kembali ke Katalog Menu
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="footer">
+
+        <h2>Kafiee.</h2>
+
+        <p>
+            Temukan teman terbaik untuk setiap harimu.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="katalog.html">Menu</a>
+
+            <a href="tentang.html">About</a>
+
+            <a href="pesanan.html">Order</a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 Kafiee Coffee House
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT PESANAN
+    ========================= -->
+
+    <script>
+
+        // DATA PRODUK SESUAI KATALOG.HTML
+
+        const products = {
+
+            "Kopi Susu": {
+                image: "images/Kopi-Susu-cream.png",
+                description: "Perpaduan kopi yang harum dengan susu lembut, cocok untuk teman beraktivitas."
+            },
+
+            "Aren Latte": {
+                image: "images/Aren-Latte-cream.png",
+                description: "Espresso dan susu creamy dengan manis khas gula aren yang terasa seimbang."
+            },
+
+            "Americano": {
+                image: "images/americano1-cream.png",
+                description: "Rasa kopi hitam yang ringan dan bersih, pas dinikmati kapan saja."
+            },
+
+            "Caffe Latte": {
+                image: "images/caffe-latte1-cream.png",
+                description: "Espresso berpadu dengan susu hangat untuk rasa lembut dan nyaman."
+            },
+
+            "Butterscotch Latte": {
+                image: "images/butterscotch-latte-cream.png",
+                description: "Latte lembut dengan sentuhan butterscotch yang manis dan harum."
+            },
+
+            "Jasmine Tea": {
+                image: "images/jasmine-tea-cream.png",
+                description: "Teh dengan aroma melati yang menenangkan dan rasa ringan menyegarkan."
+            },
+
+            "Lychee Tea": {
+                image: "images/lychee-tea-cream.png",
+                description: "Teh dingin dengan rasa buah leci yang segar dan manis."
+            },
+
+            "Sunny Lemonade": {
+                image: "images/sunny-lemonade-cream.png",
+                description: "Minuman lemon dengan perpaduan rasa asam dan manis yang menyegarkan."
+            },
+
+            "French Fries": {
+                image: "images/french-fries-cream.png",
+                description: "Kentang goreng renyah yang pas dinikmati bersama minuman pilihanmu."
+            },
+
+            "Banana Fried Cheese": {
+                image: "images/banana-fried-cheese-cream.png",
+                description: "Pisang goreng hangat dengan taburan keju untuk camilan manis gurih."
+            }
+
+        };
+
+
+        // MENGAMBIL ELEMEN HTML
+
+        const orderForm = document.getElementById("orderForm");
+
+        const customerName = document.getElementById("customerName");
+        const phone = document.getElementById("phone");
+        const menu = document.getElementById("menu");
+        const quantity = document.getElementById("quantity");
+        const orderType = document.getElementById("orderType");
+        const payment = document.getElementById("payment");
+        const notes = document.getElementById("notes");
+
+        const selectedProduct = document.getElementById("selectedProduct");
+        const selectedImage = document.getElementById("selectedImage");
+        const selectedName = document.getElementById("selectedName");
+        const selectedDescription = document.getElementById("selectedDescription");
+
+        const orderResult = document.getElementById("orderResult");
+        const resultText = document.getElementById("resultText");
+
+
+        // MEMPERBARUI PREVIEW MENU
+
+        function updateProduct() {
+
+            const productName = menu.value;
+            const product = products[productName];
+
+            if (!product) {
+
+                selectedProduct.style.display = "none";
+
+                document.getElementById("summaryImage").style.display = "none";
+
+                document.getElementById("summaryMenu").textContent =
+                    "Belum ada menu dipilih";
+
+                document.getElementById("summaryDescription").textContent =
+                    "Pilih menu terlebih dahulu untuk melihat detailnya.";
+
+                updateSummary();
+
+                return;
+            }
+
+            // Preview pada formulir
+
+            selectedProduct.style.display = "grid";
+
+            selectedImage.src = product.image;
+            selectedImage.alt = productName;
+
+            selectedName.textContent = productName;
+
+            selectedDescription.textContent = product.description;
+
+
+            // Preview pada ringkasan
+
+            const summaryImage = document.getElementById("summaryImage");
+
+            summaryImage.src = product.image;
+            summaryImage.alt = productName;
+            summaryImage.style.display = "block";
+
+            document.getElementById("summaryMenu").textContent =
+                productName;
+
+            document.getElementById("summaryDescription").textContent =
+                product.description;
+
+            updateSummary();
+
+        }
+
+
+        // MEMPERBARUI RINGKASAN PESANAN
+
+        function updateSummary() {
+
+            document.getElementById("summaryName").textContent =
+                customerName.value.trim() || "-";
+
+            document.getElementById("summaryPhone").textContent =
+                phone.value.trim() || "-";
+
+            document.getElementById("summaryQuantity").textContent =
+                quantity.value || "1";
+
+            document.getElementById("summaryType").textContent =
+                orderType.value || "-";
+
+            document.getElementById("summaryPayment").textContent =
+                payment.value || "-";
+
+        }
+
+
+        // EVENT KETIKA MENU DIPILIH
+
+        menu.addEventListener("change", function() {
+
+            updateProduct();
+
+            orderResult.style.display = "none";
+
+        });
+
+
+        // EVENT KETIKA FORM DIISI
+
+        orderForm.addEventListener("input", function() {
+
+            updateSummary();
+
+            orderResult.style.display = "none";
+
+        });
+
+
+        // MEMBUAT PESANAN
+
+        orderForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!orderForm.checkValidity()) {
+
+                orderForm.reportValidity();
+
+                return;
+
+            }
+
+            const name = customerName.value.trim();
+            const phoneNumber = phone.value.trim();
+            const productName = menu.value;
+            const totalQuantity = Number(quantity.value);
+            const selectedType = orderType.value;
+            const selectedPayment = payment.value;
+            const additionalNotes = notes.value.trim();
+
+            if (
+                !products[productName] ||
+                totalQuantity < 1 ||
+                totalQuantity > 100
+            ) {
+
+                alert("Mohon periksa kembali data pesanan.");
+
+                return;
+
+            }
+
+
+            // MEMBUAT NOMOR PESANAN
+
+            const orderNumber =
+                "KAF-" + Date.now().toString().slice(-8);
+
+
+            // MENAMPILKAN HASIL PESANAN
+
+            resultText.textContent = "";
+
+            const details = [
+                ["Nomor Pesanan", orderNumber],
+                ["Nama Pemesan", name],
+                ["Nomor Telepon", phoneNumber],
+                ["Menu", productName],
+                ["Jumlah", totalQuantity],
+                ["Jenis Pesanan", selectedType],
+                ["Pembayaran", selectedPayment],
+                ["Catatan", additionalNotes || "-"]
+            ];
+
+            details.forEach(function(detail) {
+
+                const paragraph = document.createElement("p");
+
+                paragraph.textContent =
+                    detail[0] + ": " + detail[1];
+
+                resultText.appendChild(paragraph);
+
+            });
+
+
+            // MENAMPILKAN NOTIFIKASI
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                "Pesanan berhasil dibuat sebagai simulasi. Silakan hubungi pihak Kafiee untuk konfirmasi.";
+
+            message.style.marginTop = "12px";
+
+            resultText.appendChild(message);
+
+            orderResult.style.display = "block";
+
+
+            // SCROLL KE HASIL PESANAN
+
+            orderResult.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "nearest"
+
+            });
+
+        });
+
+
+        // TAMPILKAN RINGKASAN AWAL
+
+        updateSummary();
+
+    </script>
+
+</body>
+</html>
